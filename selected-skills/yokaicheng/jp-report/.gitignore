@@ -1,0 +1,9 @@
+# Generated output
+*.pdf
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
