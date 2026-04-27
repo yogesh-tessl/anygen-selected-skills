@@ -36,7 +36,7 @@ Create a premium editorial long-scroll highlight deck with a sticky TOC rail, mu
 
 Prefer a **direct audio URL** (RSS `<enclosure>`). Recommended approach:
 
-1. Use `search_web` to find the show’s RSS feed (queries like: `"<show name>" RSS feed`, or the Apple show id + RSS).
+1. Use `search_web` to find the show’s RSS feed (queries like: `”<show name>” RSS feed`, or the Apple show id + RSS).
 2. Use `get_web_page_contents` to fetch the RSS XML.
 3. Parse RSS to locate the exact episode and extract:
    - title
@@ -53,6 +53,8 @@ Download audio to a working folder (example):
 
 - `podcast_work/episode.mp3`
 
+**Checkpoint**: Verify the audio file exists and has non-zero size before proceeding.
+
 ### 2) Transcribe with timestamps
 
 Primary:
@@ -60,11 +62,13 @@ Primary:
 
 Fallback (if the tool fails):
 - Split audio into chunks with `ffmpeg` (10 min chunks)
-- Use OpenAI Whisper (`whisper-1`) with `response_format="verbose_json"`
+- Use OpenAI Whisper (`whisper-1`) with `response_format=”verbose_json”`
 - Merge segments by adding time offsets
 
 You need a machine-readable file like:
 - `transcript/episode_verbose.json` containing segments with `start`, `end`, `text`
+
+**Checkpoint**: Confirm transcript has segments with valid `start`/`end` timestamps and non-empty `text`. Spot-check 2–3 segments for coherence.
 
 ### 3) Curate 8–12 highlights (do NOT dump transcript)
 
@@ -79,6 +83,27 @@ For each highlight, produce:
 - quote (English, exact or lightly cleaned)
 - context (1 sentence)
 - takeaway (editorial interpretation)
+
+Each highlight entry in `highlights.json` must match this structure:
+
+```json
+{
+  “id”: “h1”,
+  “start”: 248.0,
+  “end”: 316.0,
+  “title”: “Two forces, one shockwave”,
+  “quote_en”: “We are living through transformational times...”,
+  “context_en”: “Priestley frames the AI moment as bigger than software disruption.”,
+  “takeaway_en”: “Intelligence + physical execution arriving together.”,
+  “ts”: “04:08”,
+  “clip”: { “file”: “audio/h1.mp3”, “start”: 246.0, “end”: 318.0 },
+  “title_en”: “Two forces, one shockwave”,
+  “title_ja”: “二つの波が同時に来る”,
+  “title_zh”: “两股力量同时到来”
+}
+```
+
+See `assets/template/highlights.schema.example.json` for the full schema with all language fields.
 
 ### 4) Translate + global UI copy
 
@@ -100,12 +125,16 @@ Also translate *all* UI strings:
 
 Use the bundled script:
 
-- `python scripts/clip_audio.py --audio episode.mp3 --highlights highlights.json --out-dir site_assets`
+```bash
+python scripts/clip_audio.py --audio podcast_work/episode.mp3 --highlights highlights.json --out-dir site_assets
+```
 
 Conventions:
 - add ~2s padding before/after for natural listening
 - output:
   - `site_assets/audio/h1.mp3` …
+
+**Checkpoint**: Verify each clip file exists under `site_assets/audio/` and that the count matches the number of highlights.
 
 ### 6) Build the site with the bundled editorial template
 
@@ -122,12 +151,14 @@ Then replace template files from this skill:
 - `assets/template/index.html` → project `index.html`
 
 Notes:
-- The template expects `highlights.json` schema similar to `assets/template/highlights.schema.example.json`.
+- The template expects `highlights.json` matching `assets/template/highlights.schema.example.json`.
 - Ensure `document.documentElement.dataset.lang` is set from the language toggle.
 
 ### 7) Bundle and deliver
 
 Run `website_bundle` and deliver the generated `dist/index.html`.
+
+**Checkpoint**: Open the built `dist/index.html` in a browser. Verify: (1) language toggle switches all visible text, (2) at least one audio clip plays, (3) TOC rail links scroll to correct highlights.
 
 ## Template assets in this skill
 

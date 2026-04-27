@@ -352,6 +352,8 @@ Here's the section-by-section mapping:
 
 ### Research Sources by Domain
 
+See `reference.md` for the full tiered source list (wire services, think tanks, OSINT, prediction markets). Quick lookup:
+
 | Domain | Primary sources |
 |---|---|
 | Geopolitical | Reuters, AP, Al Jazeera, CSIS, IISS, Brookings, ICG |
@@ -359,23 +361,9 @@ Here's the section-by-section mapping:
 | Technology | TechCrunch, The Verge, Ars Technica, company blogs, SEC filings |
 | Corporate | SEC filings, press releases, industry analysts, FT, Bloomberg |
 
-### Visualization by Domain (pick 1–2, min 1 max 2)
+### Visualization by Domain
 
-**⚠ V2 (Regional Map) is MANDATORY for Geopolitical, Diplomacy, Military,
-and Sanctions topics. Do not substitute Gantt, Timeline, or any other type
-in place of V2. V2 must always be included; add a second chart if needed.**
-
-| Domain | Required viz | Optional 2nd | Rule |
-|---|---|---|---|
-| Geopolitical | **V2 (map)** | V3 (entity) | **V2 MANDATORY — never omit** |
-| Diplomacy | **V2 (map)** | V9 (gantt — phases) | **V2 MANDATORY — never omit** |
-| Military | **V2 (map)** | V5 (comparison) | **V2 MANDATORY — never omit** |
-| Sanctions | **V2 (map)** | V5 or V8 (sankey) | **V2 MANDATORY — never omit** |
-| Financial | V1 (trend) | V10 (key metric) or V5 | |
-| Technology | V1 (trend) | V3 (entity — ecosystem) | |
-| Corporate | V3 (entity — M&A) | V8 (sankey — deal flow) | |
-| Election | **V7 (choropleth)** | V1 (polling trend) | **V7 MANDATORY** |
-| Budget / aid | V8 (sankey — flow) | V5 (comparison) | |
+Refer to the **Step 7 "Choosing visualizations"** table for the authoritative domain → viz mapping and the mandatory V2 map rule.
 
 ### What NEVER Changes
 

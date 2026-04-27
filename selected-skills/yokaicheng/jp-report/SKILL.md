@@ -1,8 +1,8 @@
 ---
 name: jp-report
-description: Generate a formal Japanese corporate-style HTML document and PDF (日本企業向け正式報告書). Triggered when user asks to create a Japanese business report, compliance document, security overview, or 日本語報告書.
+description: "Generate a formal Japanese corporate-style HTML document and PDF with keigo formatting, structured chapters, cover page, and table of contents (日本企業向け正式報告書). Triggered when user asks to create a Japanese business report, compliance document, security overview, 日本語報告書, or 正式文書."
 disable-model-invocation: true
-argument-hint: [source-file-or-content] [output-folder]
+argument-hint: "[source-file-or-content] [output-folder]"
 ---
 
 Generate a formal Japanese corporate document (日本企業向け正式報告書) from the provided source material.
